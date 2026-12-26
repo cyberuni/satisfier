@@ -1,0 +1,5 @@
+.astro/
+dist/
+node_modules/
+# the root .gitignore ignores `docs` (TypeDoc output)
+!src/content/docs/

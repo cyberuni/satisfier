@@ -7,6 +7,16 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["!cjs", "!esm", "!coverage", "!docs", "!.turbo", "!skills-lock.json", "!CHANGELOG.md"]
+		"includes": [
+			"!cjs",
+			"!**/.astro",
+			"!**/dist",
+			"!esm",
+			"!coverage",
+			"!docs",
+			"!.turbo",
+			"!skills-lock.json",
+			"!CHANGELOG.md"
+		]
 	}
 }

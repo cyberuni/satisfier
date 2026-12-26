@@ -1,0 +1,56 @@
+---
+title: satisfier
+description: "Check a value against a loose expectation: values, RegExps and predicates."
+template: splash
+hero:
+  tagline: Describe only the parts of a value you care about, and learn which parts differ.
+  actions:
+    - text: API reference
+      link: /satisfier/reference/
+      icon: right-arrow
+    - text: How values match
+      link: /satisfier/matching/
+      icon: document
+      variant: minimal
+---
+
+## What it does
+
+An expectation is shaped like the value you check. Each part of it can be an exact value, a `RegExp`,
+or a predicate function. Object properties that the expectation does not name are ignored.
+When a check fails, `exec()` returns the path, the expectation and the actual value of each difference.
+
+```ts
+import { createSatisfier, formatDiffs } from 'satisfier'
+
+const satisfier = createSatisfier({
+	name: /^a/,
+	age: (age) => age >= 18,
+	tags: ['admin']
+})
+
+console.log(satisfier.test({ name: 'ann', age: 20, tags: ['admin'], id: 1 })) // => true
+console.log(satisfier.exec({ name: 'bob', age: 20, tags: ['admin'] })) // => [ { path: [ 'name' ], expected: /^a/, actual: 'bob' } ]
+console.log(formatDiffs(satisfier.exec({ name: 'ann', age: 20, tags: [] }))) // => "expect 'tags.[0]' to satisfy 'admin', but received undefined"
+```
+
+## Do you need it?
+
+`satisfier` helps when you want to check some properties of a value and leave the rest alone,
+or want a list of the differences to report.
+
+It is the wrong tool when:
+
+- You need strict equality of whole objects. Extra properties pass.
+- You compare a `Map`, a `Set`, symbol-keyed properties or an `Error`. Their contents are
+  [not compared](/satisfier/matching/#what-is-not-compared), so a check passes when they differ.
+- Your predicate is asynchronous. A check [never awaits it](/satisfier/matching/#predicates).
+
+## Install
+
+```sh
+npm install satisfier
+```
+
+The package ships ES module and CommonJS builds with type declarations. It depends on
+[`tersify`](https://github.com/unional/tersify), which prints expectations in messages.
