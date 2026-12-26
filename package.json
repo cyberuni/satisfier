@@ -2,7 +2,7 @@
 	"name": "satisfier",
 	"version": "5.4.6",
 	"description": "A purposely loose comparison tool.",
-	"homepage": "https://github.com/cyberuni/satisfier",
+	"homepage": "https://cyberuni.github.io/satisfier/",
 	"bugs": {
 		"url": "https://github.com/cyberuni/satisfier/issues"
 	},
