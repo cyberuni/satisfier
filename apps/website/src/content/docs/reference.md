@@ -183,12 +183,13 @@ console.log(createSatisfier(has(1, 3)).test([1, 2, 3])) // => true
 console.log(createSatisfier(has(3, 1)).test([1, 2, 3])) // => false
 ```
 
-One entry can meet several expectations in a row, so `has` does not count entries.
+Each entry meets at most one expectation.
 
 ```ts
 import { createSatisfier, has } from 'satisfier'
 
-console.log(createSatisfier(has(1, 1)).test([1])) // => true
+console.log(createSatisfier(has(1, 1)).test([1])) // => false
+console.log(createSatisfier(has(1, 1)).test([1, 2, 1])) // => true
 ```
 
 ### `hasAll`

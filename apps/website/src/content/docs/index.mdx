@@ -42,9 +42,9 @@ or want a list of the differences to report.
 It is the wrong tool when:
 
 - You need strict equality of whole objects. Extra properties pass.
-- You compare a `Map`, a `Set`, symbol-keyed properties or an `Error`. Their contents are
+- You compare a `WeakMap`, a `Promise` or a `URLSearchParams`. Their contents are
   [not compared](/satisfier/matching/#what-is-not-compared), so a check passes when they differ.
-- Your predicate is asynchronous. A check [never awaits it](/satisfier/matching/#predicates).
+- Your predicate is asynchronous. A check [rejects it](/satisfier/matching/#predicates).
 
 ## Install
 
