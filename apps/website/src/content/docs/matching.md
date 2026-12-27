@@ -95,7 +95,6 @@ console.log(satisfier.test('a')) // => true
 
 A `Date` expectation matches a `Date` with the same time. An invalid date matches an invalid date.
 
-
 ```ts
 import { satisfies } from 'satisfier'
 
