@@ -1,13 +1,12 @@
 import { tersify } from 'tersify'
 import type { Diff } from './interfaces.js'
 
-/** `tersify` throws on an invalid date. */
+/** `tersify` throws on an invalid date, also on one nested in the value. */
 function format(value: any) {
 	try {
 		return tersify(value)
-	} catch (e) {
-		if (e instanceof RangeError) return String(value)
-		throw e
+	} catch {
+		return String(value)
 	}
 }
 

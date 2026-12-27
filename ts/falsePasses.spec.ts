@@ -193,4 +193,10 @@ describe('invalid Date', () => {
 	test('can be formatted', () => {
 		expect(formatDiffs(createSatisfier(invalid() as any).exec(new Date(0)))).toContain('expect subject to satisfy')
 	})
+
+	test('can be formatted when nested', () => {
+		expect(formatDiffs(createSatisfier(1).exec({ at: invalid() }))).toBe(
+			'expect subject to satisfy 1, but received [object Object]',
+		)
+	})
 })
