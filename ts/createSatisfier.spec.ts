@@ -189,6 +189,27 @@ describe('symbol', () => {
 })
 
 describe('regex', () => {
+	test.each([/foo/g, /foo/y])('matches repeatedly with %s and preserves lastIndex', (expected) => {
+		expected.lastIndex = 2
+		const s = createSatisfier({ name: expected })
+
+		expect(s.test({ name: 'foo' })).toBe(true)
+		expect(s.test({ name: 'foo' })).toBe(true)
+		expect(s.exec({ name: 'bar' })).toEqual([{ path: ['name'], expected, actual: 'bar' }])
+		expect(s.exec({ name: 'bar' })?.[0]?.expected).toBe(expected)
+		expect(expected.lastIndex).toBe(2)
+	})
+
+	test('keeps sticky matching anchored at the start', () => {
+		expect(createSatisfier(/foo/y).test('xfoo')).toBe(false)
+	})
+
+	test('checks a RegExp value from the start on every call', () => {
+		const s = createSatisfier(/foo/g)
+		expect(s.test(/foo/)).toBe(true)
+		expect(s.test(/foo/)).toBe(true)
+	})
+
 	test('matches itself and strings that matches it', () => {
 		const expected = /foo/
 		const s = createSatisfier(expected)

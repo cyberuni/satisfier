@@ -79,8 +79,8 @@ console.log(createSatisfier(/1/).test(1)) // => false
 console.log(createSatisfier(/a/).test(/ab/)) // => true
 ```
 
-A `RegExp` with the `g` or `y` flag keeps its position between checks, so the same check can change its answer
-([issue #558](https://github.com/cyberuni/satisfier/issues/558)). Leave those flags off.
+Every check starts at the beginning of the string, also with the `g` or `y` flag. A `lastIndex` you set on the
+`RegExp` is ignored and left as it was.
 
 ```ts
 import { createSatisfier } from 'satisfier'
@@ -88,7 +88,7 @@ import { createSatisfier } from 'satisfier'
 const satisfier = createSatisfier(/a/g)
 
 console.log(satisfier.test('a')) // => true
-console.log(satisfier.test('a')) // => false
+console.log(satisfier.test('a')) // => true
 ```
 
 ## Dates

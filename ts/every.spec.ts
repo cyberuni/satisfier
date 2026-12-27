@@ -25,6 +25,10 @@ test('array with all match returns true', () => {
 	a.false(createSatisfier(every({ a: 1 })).test([{ b: 1 }, { a: 1 }, { a: 1 }, 'x']))
 })
 
+test('checks each entry independently with a global regex', () => {
+	expect(createSatisfier(every(/a/g)).exec(['a', 'a'])).toBeUndefined()
+})
+
 test('against each element in array in deep level', () => {
 	const actual = createSatisfier(every({ a: { b: { c: /foo/ } } })).exec([
 		{ a: {} },

@@ -56,11 +56,10 @@ function diff(expected: any, actual: any, path: Diff['path'] = []): Diff[] {
 	}
 
 	if (expected instanceof RegExp) {
-		if (actual instanceof RegExp) {
-			return expected.test(String(actual)) ? noDiff : [{ path, expected, actual }]
-		}
-
-		return typeof actual === 'string' && expected.test(actual) ? noDiff : [{ path, expected, actual }]
+		const value = actual instanceof RegExp ? String(actual) : actual
+		// Global and sticky expressions update lastIndex on each test.
+		const pattern = expected.global || expected.sticky ? new RegExp(expected) : expected
+		return typeof value === 'string' && pattern.test(value) ? noDiff : [{ path, expected, actual }]
 	}
 
 	if (expected instanceof Date) {
