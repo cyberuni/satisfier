@@ -6,8 +6,8 @@ on:
     # `closed` must be listed, or previews are never removed.
     types: [opened, reopened, synchronize, closed]
     paths:
-      - "apps/website/**"
-      - ".github/workflows/pr-preview.yml"
+      - 'apps/website/**'
+      - '.github/workflows/pr-preview.yml'
 
 permissions: {}
 
