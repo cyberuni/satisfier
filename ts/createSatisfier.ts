@@ -1,5 +1,6 @@
 import { anything } from './anything.js'
 import type { Diff, Predicate, Satisfier } from './interfaces.js'
+import type { TargetedExpectation } from './satisfies.js'
 
 export type Expectation =
 	| symbol
@@ -10,11 +11,31 @@ export type Expectation =
 	| bigint
 	| string
 	| RegExp
+	| Date
 	| Array<Expectation>
 	| { [key: string]: Expectation }
 	| Predicate
 
-export function createSatisfier<T = any>(expected: Expectation): Satisfier<T> {
+/**
+ * A value of type `V` used as an expectation.
+ * Unlike `Expectation`, it accepts values typed by an `interface`,
+ * which TypeScript does not allow to match an index signature.
+ */
+export type ValueExpectation<V> = V extends Expectation
+	? V
+	: V extends (...args: any[]) => any
+		? never
+		: V extends object
+			? { [K in keyof V]: ValueExpectation<V[K]> }
+			: V
+
+/**
+ * Create a satisfier for `expected`.
+ * When `T` is specified, `expected` is checked against it.
+ */
+export function createSatisfier<T = any, V = never>(
+	expected: (0 extends 1 & T ? Expectation : TargetedExpectation<NoInfer<T>>) | (V & ValueExpectation<V>),
+): Satisfier<T> {
 	return {
 		expected,
 		test(actual: T) {
