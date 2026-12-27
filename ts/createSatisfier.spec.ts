@@ -196,6 +196,7 @@ describe('regex', () => {
 		expect(s.test({ name: 'foo' })).toBe(true)
 		expect(s.test({ name: 'foo' })).toBe(true)
 		expect(s.exec({ name: 'bar' })).toEqual([{ path: ['name'], expected, actual: 'bar' }])
+		expect(s.exec({ name: 'bar' })?.[0]?.expected).toBe(expected)
 		expect(expected.lastIndex).toBe(2)
 	})
 
