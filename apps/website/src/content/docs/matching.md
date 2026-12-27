@@ -94,7 +94,6 @@ console.log(satisfier.test('a')) // => true
 ## Dates
 
 A `Date` expectation matches a `Date` with the same time. An invalid date on either side of that comparison throws.
-TypeScript accepts a `Date` in `satisfies`, but not inside the `Expectation` type of `createSatisfier`.
 
 ```ts
 import { satisfies } from 'satisfier'

@@ -10,7 +10,7 @@ Each example imports from `satisfier`. A `// =>` comment shows what the line pri
 ### `createSatisfier`
 
 ```text
-createSatisfier<T = any>(expected: Expectation): Satisfier<T>
+createSatisfier<T = any>(expected: Expectation | TargetedExpectation<T>): Satisfier<T>
 ```
 
 Returns a [`Satisfier`](#types) with three members:
@@ -27,6 +27,24 @@ const satisfier = createSatisfier({ a: 1, b: { c: 'x' } })
 console.log(satisfier.test({ a: 1, b: { c: 'x' }, d: true })) // => true
 console.log(satisfier.exec({ a: 1, b: { c: 'x' } })) // => undefined
 console.log(satisfier.exec({ a: 1, b: { c: 'y' } })) // => [ { path: [ 'b', 'c' ], expected: 'x', actual: 'y' } ]
+```
+
+Without `T`, `expected` is any [`Expectation`](#types), or a value typed by your own `interface`.
+With `T`, TypeScript checks `expected` against it, as `satisfies` does.
+
+```ts
+import { createSatisfier } from 'satisfier'
+
+interface User {
+	name: string
+	born: Date
+}
+
+const user: User = { name: 'ann', born: new Date(0) }
+
+console.log(createSatisfier(user).test(user)) // => true
+console.log(createSatisfier<User>({ name: /^a/ }).test(user)) // => true
+// createSatisfier<User>({ nmae: 'ann' }) does not compile
 ```
 
 `test` calls `this.exec`, so call it on the satisfier. Passed around on its own, it throws.
@@ -54,13 +72,12 @@ console.log(satisfies({ a: 1, b: 2 }, { a: 1 })) // => true
 console.log(satisfies({ a: 1 }, { a: (a) => a > 1 })) // => false
 ```
 
-`TargetedExpectation` has no place for a `RegExp` or `anything` where `actual` is a string or a number,
-so TypeScript rejects both there. Use `createSatisfier` for those.
+A property can also be `anything`, a predicate, or, where `actual` is a string, a `RegExp`.
 
 ```ts
-import { anything, createSatisfier } from 'satisfier'
+import { anything, satisfies } from 'satisfier'
 
-console.log(createSatisfier({ a: /^x/, b: anything }).test({ a: 'xyz', b: 2 })) // => true
+console.log(satisfies({ a: 'xyz', b: 2 }, { a: /^x/, b: anything })) // => true
 ```
 
 ### `anything`
@@ -124,7 +141,7 @@ console.log(createSatisfier(every(1)).exec([1, 2])) // => [ { path: [ 1 ], expec
 ### `some`
 
 ```text
-some<E extends Expectation>(expectation: E): Tersible<(e: any) => any>
+some<E = never>(expectation: Expectation | (E & ValueExpectation<E>)): Tersible<(e: any) => any>
 ```
 
 At least one entry satisfies the expectation. An empty array fails.
@@ -344,15 +361,23 @@ type Predicate<V = any> = (value: V, path: (string | number)[]) => boolean | Dif
 type TersiblePredicate = Tersible<Predicate>
 
 type Expectation =
-	| symbol | undefined | null | boolean | number | bigint | string | RegExp
+	| symbol | undefined | null | boolean | number | bigint | string | RegExp | Date
 	| Array<Expectation> | { [key: string]: Expectation } | Predicate
+
+// `V` itself, unless it holds a function that is not a predicate. Accepts `interface` values.
+type ValueExpectation<V>
 
 type TargetedExpectation<T = any> =
 	| (T extends Array<infer R>
 			? Array<TargetedExpectation<R>>
-			: T extends object
-				? { [k in keyof T]?: TargetedExpectation<T[k]> }
-				: T)
+			: T extends string
+				? T | RegExp
+				: T extends RegExp
+					? RegExp
+					: T extends object
+						? { [k in keyof T]?: TargetedExpectation<T[k]> }
+						: T)
+	| typeof anything
 	| Predicate<T>
 ```
 

@@ -406,7 +406,7 @@ describe('predicate function', () => {
 })
 
 test('use generic to lock in the type of the input', () => {
-	const s = createSatisfier<{ a: number }>(undefined)
+	const s = createSatisfier<{ a: number }>(anything)
 	const y: Parameters<typeof s.exec> = {} as any
 	testType.equal<{ a: number }, (typeof y)[0]>(true)
 })
