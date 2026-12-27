@@ -27,6 +27,8 @@ jobs:
     uses: repobuddy/.github/.github/workflows/pnpm-release-changeset-oidc.yml@v2
     needs: [code, publish-gate]
     permissions:
+      # Lets the workflow approve the Version Packages PR's own held CI runs.
+      actions: write
       id-token: write
       contents: write
       pull-requests: write
