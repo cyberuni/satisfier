@@ -1,5 +1,13 @@
 # satisfier
 
+## 5.4.7
+
+### Patch Changes
+
+- 9766157: Point the package `homepage` at the new website, https://cyberuni.github.io/satisfier/.
+- a5e8851: Make repeated checks with global and sticky regular expressions consistent and preserve the caller's `lastIndex`.
+- 17821de: Include `CHANGELOG.md` in the published package.
+
 ## 5.4.6
 
 ### Patch Changes
