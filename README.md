@@ -58,7 +58,7 @@ createSatisfier({ a: () => false }).test({ a: 1 })
 ### exec(actual)
 
 Check `actual` against `expectation` and returns the checking result.
-If `actual` meets the criteria, returns `null`.
+If `actual` meets the criteria, returns `undefined`.
 
 ```ts
 import { createSatisfier } from 'satisfier'
@@ -80,6 +80,18 @@ createSatisfier({ a: /boo/ }).exec({ a: 'foo' })
 // returns [{ path: ['a'], expected: 'a => a === 1', actual: 2}]
 createSatisfier({ a: a => a === 1 }).exec({ a: 2 })
 ```
+
+## Built-in values
+
+- `Map` and `Set` match by content. The size must be the same, and the order does not matter.
+  Keys, values, and entries are expectations, so they can be objects, `RegExp`s, or predicates.
+- `Error` matches an `Error` with the same `name` and `message`, plus any other property the expected error has.
+- `URL` matches a `URL` with the same `href`.
+- `Date` matches a `Date` with the same time. An invalid date matches an invalid date.
+
+## Async predicates
+
+A check is synchronous. A predicate that returns a promise throws a `TypeError`.
 
 ## `anything`
 
@@ -131,21 +143,21 @@ createSatisfier(
   .test([1, 2])
 ```
 
-### Using primitive and object expectation
+### Using `every`, `some`, `has`, and `none`
 
-When the expectation is a primitive value or an object,
-it will be used to check against each element in the array.
+A primitive or object expectation is not applied to each element of an array.
+Use `every` for that.
 
 ```ts
-import { createSatisfier } from 'satisfier'
+import { createSatisfier, every } from 'satisfier'
 
 // true
-createSatisfier(1).test([1, 1])
-createSatisfier(false).test([false, false])
-createSatisfier('a').test(['a', 'a'])
-createSatisfier({ a: e => typeof e === 'string' })
-  .test([{ a: 'a' }, { a: 'b' }]))
+createSatisfier(every(1)).test([1, 1])
+createSatisfier(every({ a: e => typeof e === 'string' }))
+  .test([{ a: 'a' }, { a: 'b' }])
 
+// false
+createSatisfier(1).test([1, 1])
 ```
 
 ## Build in predicates
@@ -168,7 +180,7 @@ results[0].expected.tersify()
 tersify(results[0])
 ```
 
-Examples of predicate: `every`, `has`, `isInInterval`, `isInRange`, `isTypeOf`, `none`, `some`, `startsWith`
+Examples of predicate: `every`, `has`, `isInClosedInterval`, `isInLeftClosedInterval`, `isInOpenInterval`, `isInRightClosedInterval`, `isInRange`, `isTypeOf`, `none`, `some`, `startsWith`
 
 ## Contribute
 

@@ -11,11 +11,11 @@ export function has(...expectations: any[]) {
 			let index = 0
 			return expectations.every((e) => {
 				const s = createSatisfier(e)
-				let actual = arr[index]
-				while (index < arr.length && !s.test(actual)) {
-					actual = arr[++index]
+				// Each entry is used up, so it meets at most one expectation.
+				while (index < arr.length) {
+					if (s.test(arr[index++])) return true
 				}
-				return index !== arr.length
+				return false
 			})
 		},
 		() => `has(${expectations.map((e) => tersify(e)).join(', ')})`,
