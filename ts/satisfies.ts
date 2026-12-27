@@ -7,11 +7,9 @@ export type TargetedExpectation<T = any> =
 			? Array<TargetedExpectation<R>>
 			: T extends string
 				? T | RegExp
-				: T extends RegExp
-					? RegExp
-					: T extends object
-						? { [k in keyof T]?: TargetedExpectation<T[k]> }
-						: T)
+				: T extends object
+					? { [k in keyof T]?: TargetedExpectation<T[k]> }
+					: T)
 	| typeof anything
 	| Predicate<T>
 

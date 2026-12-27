@@ -17,6 +17,7 @@ test('satisfies() accepts a RegExp, anything and a predicate for a property', ()
 		satisfies(user, { name: anything, age: (age) => age > 1, born: new Date() })
 		satisfies(users, [{ name: /foo/ }])
 		satisfies(user, user)
+		satisfies(/a/, /a/)
 		// @ts-expect-error a RegExp never matches a number
 		satisfies(user, { age: /1/ })
 		// @ts-expect-error unknown property
